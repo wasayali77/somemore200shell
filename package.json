@@ -1,0 +1,27 @@
+{
+  "name": "@360/portal-layout",
+  "version": "1.2.9",
+  "main": "index.tsx",
+  "private":false,
+  "scripts": {
+    "dev": "next dev",
+    "build": " next build",
+    "start": "next start",
+    "lint": "next lint"
+  },
+  "dependencies": {
+    "next": "15.3.5",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "webpack-env": "^0.8.0"
+  },
+  "devDependencies": {
+    "@eslint/eslintrc": "^3",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "15.3.5",
+    "typescript": "^5"
+  }
+}

@@ -1,0 +1,6 @@
+tsconfig.json
+.env
+.vscode/
+node_modules/
+dist/
+*.log
