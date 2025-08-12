@@ -74,7 +74,7 @@
 // module.exports = nextConfig;
 
 //yahan
-///** @type {import('next').NextConfig} */
+/** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
   trailingSlash: false,
@@ -82,45 +82,45 @@ const nextConfig = {
     return [
       // Static asset proxying for Next.js _next files
       {
-        source: '/tech/_next/static/:path*',
+        source: '/techassist-app/_next/static/:path*',
         destination: '/api/proxy/tech-app/_next/static/:path*',
       },
       {
-        source: '/tech/_next/:path*',
+        source: '/techassist-app/_next/:path*',
         destination: '/api/proxy/tech-app/_next/:path*',
       },
       {
-        source: '/account/_next/static/:path*',
+        source: '/account-app/_next/static/:path*',
         destination: '/api/proxy/nextjs-app/_next/static/:path*',
       },
       {
-        source: '/account/_next/:path*',
+        source: '/account-app/_next/:path*',
         destination: '/api/proxy/nextjs-app/_next/:path*',
       },
       // Proxy API calls from services
       {
-        source: '/api/tech/:path*',
+        source: '/api/techassist-app/:path*',
         destination: '/api/proxy/tech-app/api/:path*',
       },
       {
-        source: '/api/account/:path*',
+        source: '/api/account-app/:path*',
         destination: '/api/proxy/nextjs-app/api/:path*',
       },
       // Main service routes
       {
-        source: '/tech',
+        source: '/techassist-app',
         destination: '/api/proxy/tech-app',
       },
       {
-        source: '/tech/:path*',
+        source: '/techassist-app/:path*',
         destination: '/api/proxy/tech-app/:path*',
       },
       {
-        source: '/account',
+        source: '/account-app',
         destination: '/api/proxy/nextjs-app',
       },
       {
-        source: '/account/:path*',
+        source: '/account-app/:path*',
         destination: '/api/proxy/nextjs-app/:path*',
       },
     ];

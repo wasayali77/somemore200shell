@@ -99,13 +99,13 @@ async function handleRequest(request: NextRequest, context: { params: Promise<{ 
       try {
         body = await request.text();
       } catch (e) {
-        // If body parsing fails, leave it undefined
+        console.log(e);// If body parsing fails, leave it undefined
       }
     }
     
     // Make the proxy request
     const response = await axios({
-      method: request.method as any,
+      method: request.method as string,
       url: fullUrl,
       headers,
       data: body,
@@ -126,7 +126,7 @@ async function handleRequest(request: NextRequest, context: { params: Promise<{ 
     if (contentType.includes('text/html') && typeof content === 'string') {
       console.log('Original HTML sample (first 300 chars):', content.substring(0, 300));
       
-      const basePath = serviceName === 'tech-app' ? '/tech' : '/account';
+      const basePath = serviceName === 'tech-app' ? '/techassist-app' : '/account-app';
       console.log('Using base path:', basePath);
       
       // Simple and precise transformations
@@ -154,7 +154,7 @@ async function handleRequest(request: NextRequest, context: { params: Promise<{ 
     // Handle redirects by updating the location header
     if (response.status >= 300 && response.status < 400 && response.headers.location) {
       const originalLocation = response.headers.location;
-      const basePath = serviceName === 'tech-app' ? '/tech' : '/account';
+      const basePath = serviceName === 'tech-app' ? '/techassist-app' : '/account-app';
       
       // If it's a relative redirect, prefix it with the base path
       if (originalLocation.startsWith('/')) {
@@ -169,11 +169,12 @@ async function handleRequest(request: NextRequest, context: { params: Promise<{ 
       headers: responseHeaders,
     });
     
-  } catch (error: any) {
-    console.error('Proxy error:', error.message);
+  } catch (error) {
+    const errorMessage = (error instanceof Error) ? error.message : String(error);
+    console.error('Proxy error:', errorMessage);
     return NextResponse.json({ 
       error: 'Proxy error',
-      message: error.message 
+      message: errorMessage
     }, { status: 500 });
   }
 }
